@@ -68,7 +68,7 @@ function relatedCardHtml(p) {
     : "";
   const choiceBadge =
     p.badge === "amazons-choice"
-      ? `<div class="card-badge choice">Amazon's Choice</div>`
+      ? `<div class="card-badge choice">Featured pick</div>`
       : "";
   const dealLine = p.dealLabel
     ? `<div class="card-deal">${p.dealLabel}${p.dealPercent ? ` -${p.dealPercent}%` : ""}</div>`
@@ -255,28 +255,35 @@ function render() {
     ? `<video id="mainVideo" controls src="${mainVideo.url}"></video>`
     : `<span>▶ ${mainVideo?.title || "Product Video"}</span>`;
 
-  document.title = `${data.title.slice(0, 60)}… | Amazon Mock`;
+  document.title = `${data.title.slice(0, 60)}… | Product Demo`;
 
   document.getElementById("app").innerHTML = `
+  <div class="demo-disclaimer" role="note">
+    <strong>Internal product preview — Activated Brands.</strong>
+    This is not Amazon.com. Buttons and forms are disabled; no payments or personal information are collected.
+  </div>
   <header class="amz-header">
     <div class="amz-header-top">
-      <a class="amz-logo" href="index.html"><img src="amazon_white.png" alt="Amazon" /></a>
+      <a class="amz-logo" href="index.html" aria-label="Demo marketplace home">
+        <span class="amz-logo-word">Marketplace</span>
+        <span class="amz-logo-badge">DEMO</span>
+      </a>
       <div class="amz-deliver">
-        <span class="line1">Deliver to</span>
+        <span class="line1">Preview delivery to</span>
         <span class="line2">Seattle ${data.deliveryZip || "98101"}</span>
       </div>
       <div class="amz-search-wrap">
-        <select class="amz-search-cat" aria-label="Category"><option>All</option></select>
-        <input class="amz-search-input" type="search" placeholder="Search Amazon" />
-        <button class="amz-search-btn" type="button" aria-label="Search">
+        <select class="amz-search-cat" aria-label="Category" disabled><option>All</option></select>
+        <input class="amz-search-input" type="search" placeholder="Search products (demo only)" disabled aria-disabled="true" />
+        <button class="amz-search-btn" type="button" aria-label="Search disabled in demo" disabled>
           <svg width="22" height="22" fill="#333" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
         </button>
       </div>
-      <nav class="amz-header-nav">
-        <div class="nav-item"><span class="small">Hello, sign in</span><br /><span class="bold">Account & Lists</span></div>
-        <div class="nav-item"><span class="small">Returns</span><br /><span class="bold">& Orders</span></div>
+      <nav class="amz-header-nav" aria-label="Demo navigation (non-functional)">
+        <div class="nav-item"><span class="small">Preview mode</span><br /><span class="bold">No sign-in</span></div>
+        <div class="nav-item"><span class="small">Demo</span><br /><span class="bold">Orders</span></div>
       </nav>
-      <div class="amz-cart"><span class="amz-cart-count">0</span> Cart</div>
+      <div class="amz-cart"><span class="amz-cart-count">0</span> Demo cart</div>
     </div>
     <div class="amz-subnav">
       <span class="all-menu">☰ All</span>
@@ -348,23 +355,23 @@ function render() {
 
       <aside class="amz-buybox">
         <div class="price-main">$${data.price.toFixed(2)}</div>
-        <div class="amz-prime">prime</div>
-        <div class="amz-delivery">FREE delivery <strong>Thursday, May 29</strong> on orders shipped by Amazon over $35</div>
-        <div class="amz-delivery">Or fastest delivery <strong>Tomorrow, May 27</strong></div>
+        <div class="amz-prime">express (demo)</div>
+        <div class="amz-delivery">FREE delivery <strong>Thursday, May 29</strong> on demo orders over $35</div>
+        <div class="amz-delivery">Or fastest delivery <strong>Tomorrow, May 27</strong> (preview only)</div>
         <div class="amz-stock">${data.inStock ? "In Stock" : "Currently unavailable"}</div>
         <div class="amz-qty">
           <label for="qty">Quantity:</label>
-          <select id="qty">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}">${n}</option>`).join("")}</select>
+          <select id="qty" disabled aria-disabled="true">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}">${n}</option>`).join("")}</select>
         </div>
-        <button type="button" class="amz-btn amz-btn-cart">Add to Cart</button>
-        <button type="button" class="amz-btn amz-btn-buy">Buy Now</button>
+        <button type="button" class="amz-btn amz-btn-cart" disabled title="Demo only — checkout disabled">Add to Cart (demo)</button>
+        <button type="button" class="amz-btn amz-btn-buy" disabled title="Demo only — checkout disabled">Buy Now (demo)</button>
         <div class="amz-buybox-meta">
           <div>Ships from <strong>${data.shipsFrom}</strong></div>
           <div>Sold by <strong>${data.soldBy}</strong></div>
-          <div>Returns: FREE 30-day refund/replacement</div>
-          <div>Payment: Secure transaction</div>
+          <div>Returns: Demo listing — not a real purchase</div>
+          <div>Payment: Disabled in preview</div>
         </div>
-        <button type="button" class="amz-btn amz-btn-list">Add to List</button>
+        <button type="button" class="amz-btn amz-btn-list" disabled>Add to List (demo)</button>
       </aside>
     </div>
 
@@ -373,7 +380,7 @@ function render() {
       <div class="amz-fbt">${fbtHtml}
         <div class="amz-fbt-total">
           <div>Total price: <strong style="color:#b12704">$${data.frequentlyBoughtTogether.reduce((s, p) => s + p.price, 0).toFixed(2)}</strong></div>
-          <button type="button" class="amz-btn amz-btn-cart" style="width:auto;margin-top:8px">Add all to Cart</button>
+          <button type="button" class="amz-btn amz-btn-cart" style="width:auto;margin-top:8px" disabled>Add all to Cart (demo)</button>
         </div>
       </div>
     </section>
@@ -437,6 +444,15 @@ function render() {
       </div>
     </section>
   </main>
+
+  <footer class="demo-footer">
+    <p>
+      <strong>Activated Brands — internal listing preview.</strong>
+      This page mimics a marketplace product layout for design and copy review only.
+      It is not affiliated with, endorsed by, or connected to Amazon.com or any real retailer.
+      Checkout, sign-in, and payment flows are disabled. Do not enter real passwords or payment details.
+    </p>
+  </footer>
 
   <a class="amz-admin-link" href="admin.html">⚙ Edit Listing (Admin)</a>
   `;
@@ -504,6 +520,13 @@ function initInteractions(images) {
   });
 
   initFromBrandCarousel();
+  initDemoGuards();
+}
+
+function initDemoGuards() {
+  document.querySelectorAll('a[href="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => e.preventDefault());
+  });
 }
 
 function initFromBrandCarousel() {

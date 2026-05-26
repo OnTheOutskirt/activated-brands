@@ -1,0 +1,3 @@
+# Internal product listing demo — not a public storefront
+User-agent: *
+Disallow: /

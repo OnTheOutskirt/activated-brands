@@ -1,0 +1,29 @@
+/* Demo / anti-phishing disclosure — not affiliated with Amazon */
+.demo-disclaimer {
+  position: sticky;
+  top: 0;
+  z-index: 10000;
+  background: #fff3cd;
+  border-bottom: 2px solid #856404;
+  color: #533f03;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 10px 16px;
+  text-align: center;
+}
+
+.demo-disclaimer strong {
+  font-weight: 700;
+}
+
+.demo-footer {
+  max-width: var(--amz-page-width, 1700px);
+  margin: 32px auto 48px;
+  padding: 16px 24px;
+  border: 1px solid #d5d9d9;
+  border-radius: 4px;
+  background: #f7fafa;
+  color: #565959;
+  font-size: 12px;
+  line-height: 1.5;
+}

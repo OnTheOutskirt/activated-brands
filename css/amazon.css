@@ -59,6 +59,18 @@ img {
   display: block;
 }
 
+.amz-btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.amz-search-input:disabled,
+.amz-search-cat:disabled,
+.amz-search-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
 /* Header */
 .amz-header {
   background: var(--amz-navy);
@@ -77,7 +89,27 @@ img {
 .amz-logo {
   display: flex;
   align-items: center;
+  gap: 8px;
   padding: 4px 2px;
+  text-decoration: none;
+}
+
+.amz-logo-word {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.amz-logo-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--amz-orange);
+  color: var(--amz-navy);
+  padding: 3px 6px;
+  border-radius: 3px;
 }
 
 .amz-logo img {

@@ -23,7 +23,7 @@ export const DEFAULT_LISTING = {
   couponText: "Apply 5% coupon",
   subscribeSavePercent: 10,
   inStock: true,
-  shipsFrom: "Amazon.com",
+  shipsFrom: "Demo Fulfillment",
   soldBy: "Pookie Wellness",
   climatePledge: false,
   deliveryZip: "98101",
